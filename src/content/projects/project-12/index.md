@@ -8,6 +8,7 @@ tags:
 - Css
 - Javascript
 
+cover: ./cover.webp
 demoUrl: https://moviescon.vercel.app/
 repoUrl: https://github.com/conradojuliosisnero/Movies-project
 ---

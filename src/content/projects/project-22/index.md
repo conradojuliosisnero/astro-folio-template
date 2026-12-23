@@ -13,6 +13,7 @@ tags:
 - Next.js
 - Whatsapp Link
 
+cover: ./cover.webp
 demoUrl: https://fioreshop.netlify.app
 ---
 

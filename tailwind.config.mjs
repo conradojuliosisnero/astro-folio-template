@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        "sans": ["Bricolage Grotesque Variable", ...defaultTheme.fontFamily.sans],
+        "sans": ["Instrument Sans Variable", ...defaultTheme.fontFamily.sans],
       },
       typography: {
         DEFAULT: {

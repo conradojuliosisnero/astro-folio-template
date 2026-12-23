@@ -11,6 +11,7 @@ tags:
 - React
 
 
+cover: ./cover.webp
 demoUrl: https://spotifyclonecon.netlify.app/home
 repoUrl: https://github.com/conradojuliosisnero/Spotify-Clone
 ---

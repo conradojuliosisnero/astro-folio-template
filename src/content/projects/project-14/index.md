@@ -2,12 +2,13 @@
 title: "Login Validate"    
 summary: "Component"
 date: "Augu 09 2023"
-draft: false
+draft: true
 tags:
 - Html
 - Sass
 - Javascript
 
+cover: ./cover.webp
 demoUrl: https://conradojuliosisnero.github.io/login-validate/
 repoUrl: https://github.com/conradojuliosisnero/login-validate
 ---

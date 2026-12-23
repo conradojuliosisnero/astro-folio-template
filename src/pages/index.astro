@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content"
+import { Image } from "astro:assets"
 import SiteLayout from "@layouts/SiteLayout.astro"
 import { SITE, SOCIALS } from "@consts"
 import ContactForm from "@components/ContactForm.astro"
@@ -16,7 +17,7 @@ const projects = (await getCollection("projects"))
 
 const totalProjects = (await getCollection("projects")).filter((p) => !p.data.draft).length
 
-const start = new Date("2023-01-01")
+const start = new Date("2022-06-01")
 const years = Math.floor((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24 * 365.25))
 
 function formatDate(input: Date | string) {
@@ -43,17 +44,30 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn")
     <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-inner">
-        <p class="hero-hello" data-scramble>Hola, soy</p>
-        <h1 class="hero-name" aria-label="Julio Conrado">
-          <span class="hero-line" data-split>Julio</span>
-          <span class="hero-line hero-line--out" data-split>Conrado</span>
-        </h1>
-        <div class="hero-foot">
-          <p class="hero-role">Frontend Engineer. Construyo interfaces con React, Next.js y TypeScript.</p>
-          <a href="#trabajo" class="hero-scroll" data-magnetic>
-            <span>Baja</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
-          </a>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-hello hero-term">
+              <span class="hero-term-path">~/julio-conrado</span>
+              <span class="hero-term-sign" aria-hidden="true">$</span>
+              <span data-scramble>pnpm build</span>
+              <span class="hero-term-caret" aria-hidden="true"></span>
+            </p>
+            <h1 class="hero-name hero-name--claim" aria-label="React, Next.js y TypeScript, de la idea a producción">
+              <span class="hero-line" data-split>React, Next.js y TypeScript,</span>
+              <span class="hero-line hero-line--accent" data-split>de la idea a producción</span>
+            </h1>
+            <div class="hero-foot">
+              <p class="hero-role">Soy Julio Conrado, Frontend Engineer con más de {years} años construyendo aplicaciones web, PWA y paneles.</p>
+              <div class="hero-actions">
+                <a href="/projects" class="hero-scroll" data-magnetic>
+                  <span>Ver proyectos</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
+                <a href="#contacto" class="hero-ghost">Contacto</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -61,7 +75,7 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn")
     <!-- SOBRE MÍ -->
     <section class="about">
       <p class="about-text" data-words>
-        Llevo {years} años convirtiendo diseños en código de alta calidad. Trabajo con React, Next.js y frameworks de CSS para crear interfaces atractivas y responsivas, y últimamente también me meto con el backend en Django. He publicado {totalProjects} proyectos y me gusta trabajar en equipo hasta que todo encaja.
+        Llevo más de {years} años convirtiendo diseños en código de alta calidad. Trabajo con React, Next.js y frameworks de CSS para crear interfaces atractivas y responsivas, y últimamente también me meto con el backend en Django. He publicado {totalProjects} proyectos y me gusta trabajar en equipo hasta que todo encaja.
       </p>
     </section>
 
@@ -107,7 +121,11 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn")
             const href = p.data.demoUrl ?? p.data.repoUrl
             return (
               <a class="pcard" href={href} target="_blank" rel="noopener" data-cursor="Abrir">
-                <span class="pcard-glyph" aria-hidden="true">{p.data.title.charAt(0)}</span>
+                {p.data.cover ? (
+                  <Image class="pcard-cover" src={p.data.cover} alt="" width={640} height={400} loading="lazy" />
+                ) : (
+                  <span class="pcard-glyph" aria-hidden="true">{p.data.title.charAt(0)}</span>
+                )}
                 <span class="pcard-meta">{kindLabel[p.data.summary] ?? p.data.summary}, {p.data.date.getFullYear()}</span>
                 <span class="pcard-title">{p.data.title}</span>
                 <span class="pcard-link">{p.data.demoUrl ? "Ver demo" : "Ver código"}</span>
@@ -146,4 +164,33 @@ const linkedin = SOCIALS.find((s) => s.NAME === "LinkedIn")
       </div>
     </section>
   </div>
+  <script>
+    import { mountAcidSquares } from "../scripts/acid-squares"
+
+    // Fondo del hero: se monta al entrar al inicio y se libera al salir
+    let unmount: (() => void) | null = null
+    const mount = () => {
+      const bg = document.querySelector<HTMLElement>(".hero-bg")
+      if (!bg) return
+      unmount?.()
+      const light = document.documentElement.dataset.theme === "light"
+      // Va desenfocado, así que basta una resolución baja
+      unmount = mountAcidSquares(bg, {
+        detail: "low",
+        dpr: 0.75,
+        pulseOnClick: false,
+        mouseStrength: 0.6,
+        lightMode: light,
+        color: light ? "#cfc8e6" : "#120f17",
+        intro: !bg.dataset.mounted,
+      })
+      bg.dataset.mounted = "true"
+    }
+    document.addEventListener("astro:page-load", mount)
+    document.addEventListener("themechange", mount)
+    document.addEventListener("astro:before-swap", () => {
+      unmount?.()
+      unmount = null
+    })
+  </script>
 </SiteLayout>

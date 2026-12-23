@@ -15,6 +15,7 @@ tags:
 - React Big Calendar
 
 repoUrl: https://github.com/conradojuliosisnero/appoinments-scheduler
+cover: ./cover.webp
 demoUrl: https://medicitas.netlify.app
 ---
 

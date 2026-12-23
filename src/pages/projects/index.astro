@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content"
+import { Image } from "astro:assets"
 import SiteLayout from "@layouts/SiteLayout.astro"
 import PageHero from "@components/PageHero.astro"
 import { PROJECTS } from "@consts"
@@ -20,7 +21,7 @@ const kinds = [...new Set(projects.map((p) => p.data.summary))]
   <PageHero
     title="Proyectos"
     tone="lilac"
-    intro={`${projects.length} proyectos y componentes, desde mis primeros ejercicios hasta trabajos freelance.`}
+    intro={`${projects.length} proyectos: aplicaciones web y móviles, APIs y trabajos freelance.`}
   >
     <div class="filters" role="group" aria-label="Filtrar proyectos" data-filter-group="projects">
       <button type="button" class="chip" aria-pressed="true" data-filter="all">Todos</button>
@@ -37,7 +38,11 @@ const kinds = [...new Set(projects.map((p) => p.data.summary))]
       {projects.map((p) => (
         <li class="pgrid-item" data-tags={p.data.summary}>
           <a class="pcard pcard--grid" href={`/projects/${p.slug}`} data-cursor="Ver" data-tilt>
-            <span class="pcard-glyph" aria-hidden="true">{p.data.title.charAt(0)}</span>
+            {p.data.cover ? (
+              <Image class="pcard-cover" src={p.data.cover} alt="" width={640} height={400} loading="lazy" />
+            ) : (
+              <span class="pcard-glyph" aria-hidden="true">{p.data.title.charAt(0)}</span>
+            )}
             <span class="pcard-meta">{kindLabel[p.data.summary] ?? p.data.summary}, {p.data.date.getFullYear()}</span>
             <span class="pcard-title">{p.data.title}</span>
             <span class="pcard-link">

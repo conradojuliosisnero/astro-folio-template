@@ -2,7 +2,7 @@
 title: "QR card"
 summary: "Component"
 date: "Jun 15 2023"
-draft: false
+draft: true
 tags:
 - Html
 - Sass
