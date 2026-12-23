@@ -2,7 +2,7 @@
 title: "Card Result"
 summary: "Component"
 date: "Jun 20 2023"
-draft: false
+draft: true
 tags:
 - Html
 - Sass

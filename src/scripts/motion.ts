@@ -266,7 +266,7 @@ function homeHero(delay: number, hover: boolean, bag: Array<() => void>) {
     .from(second.chars, { yPercent: -120, rotate: -14, duration: 1.4, stagger: { each: 0.05, from: "end" } }, "<0.1")
     .fromTo(heroChars, { "--wg": 200, "--wd": 100 }, { "--wg": 800, "--wd": 75, duration: 1.2, stagger: 0.035, ease: "power3.inOut" }, "<0.3")
     .from(hello, { scrambleText: { text: " ", chars: "01<>/{}", speed: 0.4 }, duration: 1 }, "<")
-    .from([".hero-role", ".hero-scroll"], { y: 40, opacity: 0, duration: 1, stagger: 0.12 }, "-=0.9")
+    .from([".hero-role", ".hero-scroll", ".hero-ghost"], { y: 40, opacity: 0, duration: 1, stagger: 0.12 }, "-=0.9")
 
   if (hover) breathe(hero, heroChars, bag, () => intro.isActive())
 
@@ -629,8 +629,9 @@ function pointerEffects(bag: Array<() => void>) {
   const cursor = $(".cursor")
   const label = $(".cursor-label")
   if (!cursor || !label) return
-  const cx = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3.out" })
-  const cy = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3.out" })
+  // Sin retardo: el círculo va pegado al puntero
+  const cx = gsap.quickSetter(cursor, "x", "px") as (value: number) => void
+  const cy = gsap.quickSetter(cursor, "y", "px") as (value: number) => void
   gsap.set(cursor, { scale: 1, mixBlendMode: "difference", backgroundColor: "#ffffff" })
   label.style.opacity = "0"
   listen(window, "mousemove", (e: MouseEvent) => {
@@ -643,7 +644,7 @@ function pointerEffects(bag: Array<() => void>) {
     listen(el, "mouseenter", () => {
       if (text) {
         label.textContent = text
-        gsap.set(cursor, { mixBlendMode: "normal", backgroundColor: "#232046" })
+        gsap.set(cursor, { mixBlendMode: "normal", backgroundColor: "#3560f0" })
         gsap.to(cursor, { scale: 6.5, duration: 0.4, ease: "power3.out" })
         gsap.to(label, { opacity: 1, duration: 0.2 })
       } else {

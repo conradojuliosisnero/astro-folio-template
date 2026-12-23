@@ -4,7 +4,7 @@ import SiteLayout from "@layouts/SiteLayout.astro"
 import ArticleView from "@components/ArticleView.astro"
 
 export async function getStaticPaths() {
-  const entries = await getCollection("projects")
+  const entries = (await getCollection("projects")).filter((p) => !p.data.draft)
   return entries.map((entry) => ({
     params: { slug: entry.slug },
     props: entry,

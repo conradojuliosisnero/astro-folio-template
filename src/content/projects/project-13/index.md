@@ -2,12 +2,13 @@
 title: "Form Validate"    
 summary: "Component"
 date: "Augu 08 2023"
-draft: false
+draft: true
 tags:
 - Html
 - Sass
 - Javascript
 
+cover: ./cover.webp
 demoUrl: https://conradojuliosisnero.github.io/form-validate/
 repoUrl: https://github.com/conradojuliosisnero/form-validate
 ---

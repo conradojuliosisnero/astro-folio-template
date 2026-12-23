@@ -2,7 +2,7 @@
 title: "Card Shop"
 summary: "Component"
 date: "Jun 27 2023"
-draft: false
+draft: true
 tags:
 - Html
 - Sass

@@ -16,6 +16,35 @@ const { title, description, image = "/open-graph.jpg" } = Astro.props
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<!-- Tema: se aplica antes de pintar para que no parpadee. Guardado > sistema > oscuro -->
+<script is:inline>
+  (function () {
+    var root = document.documentElement
+    function current() {
+      var saved = null
+      try { saved = localStorage.getItem("theme") } catch (e) {}
+      if (saved === "light" || saved === "dark") return saved
+      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+    }
+    function apply() {
+      var theme = current()
+      root.dataset.theme = theme
+      var label = theme === "light" ? "Cambiar a tema oscuro" : "Cambiar a tema claro"
+      document.querySelectorAll(".hnav-theme").forEach(function (b) { b.setAttribute("aria-label", label) })
+    }
+    apply()
+    document.addEventListener("DOMContentLoaded", apply)
+    document.addEventListener("astro:after-swap", apply)
+    document.addEventListener("click", function (e) {
+      var btn = e.target instanceof Element ? e.target.closest(".hnav-theme") : null
+      if (!btn) return
+      var next = root.dataset.theme === "light" ? "dark" : "light"
+      try { localStorage.setItem("theme", next) } catch (err) {}
+      apply()
+      document.dispatchEvent(new CustomEvent("themechange"))
+    })
+  })()
+</script>
 <meta name="generator" content={Astro.generator} />
 
 

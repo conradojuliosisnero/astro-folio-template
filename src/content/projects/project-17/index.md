@@ -2,7 +2,7 @@
 title: "Follow Card X"    
 summary: "Project"
 date: "Aug 16 2024"
-draft: false
+draft: true
 tags:
 - React
 

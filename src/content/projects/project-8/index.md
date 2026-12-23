@@ -9,6 +9,7 @@ tags:
 - Javascript
 - React
 
+cover: ./cover.webp
 demoUrl: https://weaterappcon.netlify.app/
 repoUrl: https://github.com/conradojuliosisnero/WeatherApp
 ---

@@ -2,10 +2,11 @@
 title: "Movie Search Engine"    
 summary: "Project"
 date: "Aug 17 2024"
-draft: false
+draft: true
 tags:
 - React
 
+cover: ./cover.webp
 demoUrl: https://moviesearchenginesite.netlify.app/
 repoUrl: https://github.com/conradojuliosisnero/movie-search
 ---

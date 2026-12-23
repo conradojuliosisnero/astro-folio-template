@@ -2,10 +2,11 @@
 title: "Mouse Circle Follower"    
 summary: "Project"
 date: "Aug 17 2024"
-draft: false
+draft: true
 tags:
 - React
 
+cover: ./cover.webp
 demoUrl: https://mousefollowersite.netlify.app/
 repoUrl: https://github.com/conradojuliosisnero/mouse-circle-follower
 ---
