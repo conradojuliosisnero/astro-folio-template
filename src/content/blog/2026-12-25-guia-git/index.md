@@ -1,7 +1,7 @@
 ---
 title: "Guía completa de Git"
 summary: "Guía completa para dominar Git desde cero"
-date: "Nov 04 2026"
+date: "Dec 25 2026"
 draft: false
 tags:
 - Guía
